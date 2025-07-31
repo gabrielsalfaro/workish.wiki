@@ -171,6 +171,7 @@ Returns full job posting details by job ID.
 Allows an employer to create and post a new job listing.
 
 * Require Authentication: true
+* Required Role: employer
 * Request
   * Method: `POST`
   * Route path: `/api/jobs`
@@ -234,6 +235,7 @@ Allows an employer to update a job listing they created.
 Only the employer who created the listing can update it.
 
 * Require Authentication: true
+* Required Role: employer
 * Request
   * Method: `PUT`
   * Route path: `/api/jobs/:jobId`
@@ -297,6 +299,48 @@ Only the employer who created the listing can update it.
     "message": "Job listing not found"
   }
   ```
+
+
+
+### Delete a Job Listing
+
+Allows an employer to delete a job listing they created.  
+Only the employer who created the listing can delete it.
+
+* Require Authentication: true  
+* Required Role: employer  
+* Request  
+  * Method: `DELETE`  
+  * Route path: `/api/jobs/:jobId`  
+
+* Successful Response  
+  * Status Code: 200  
+  * Headers:
+    * Content-Type: application/json  
+  * Body:
+    ```json
+    {
+      "message": "Job listing deleted successfully"
+    }
+    ```
+
+* Error Response: Unauthorized  
+  * Status Code: 403 – Forbidden  
+  * Body:
+    ```json
+    {
+      "message": "Forbidden: You are not the owner of this job listing"
+    }
+    ```
+
+* Error Response: Not Found  
+  * Status Code: 404  
+  * Body:
+    ```json
+    {
+      "message": "Job listing not found"
+    }
+    ```
 
 
 
