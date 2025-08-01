@@ -1,6 +1,8 @@
-# Job Seeker
+<!-- # Job Seeker -->
 ## Job Listings
----
+
+
+<!-- --- -->
 ### Get job listings currently available.
 
 Returns all job listing search results.
@@ -54,6 +56,8 @@ Returns all job listing search results.
 
 
 ---
+
+
 ### Search and filter job listings by title, location, or company
 
 Returns job listings that match the specified search criteria.
@@ -111,6 +115,8 @@ Returns job listings that match the specified search criteria.
 
 
 ---
+
+
 ### Get detailed information about a specific job
 
 Returns full job posting details by job ID.
@@ -160,12 +166,13 @@ Returns full job posting details by job ID.
     ```
 
 
-# Employer
-## Job Postings
+<!-- ## Job Postings -->
 
 
 
 ---
+
+
 ### Create a New Job Listing
 
 Allows an employer to create and post a new job listing.
@@ -229,6 +236,8 @@ Allows an employer to create and post a new job listing.
 
 
 ---
+
+
 ### Update an Existing Job Listing
 
 Allows an employer to update a job listing they created.
@@ -301,6 +310,7 @@ Only the employer who created the listing can update it.
   ```
 
 
+---
 
 ### Delete a Job Listing
 
@@ -341,6 +351,75 @@ Only the employer who created the listing can delete it.
       "message": "Job listing not found"
     }
     ```
+
+
+### View created job listings
+
+Allows an employer to view the job listings they've created.
+
+* Require Authentication: true
+* Required Role: employer
+* Request
+  * Method: `POST`
+  * Route path: `/api/jobs`
+  * Headers: 
+    * Content-Type: application/json
+  * Body: 
+  ```json
+  {
+    "title": "Backend Engineer",
+    "description": "Develop and maintain RESTful APIs using Node.js.",
+    "city": "New York",
+    "state": "NY",
+    "company_id": 3
+  }
+  ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "job_posting": {
+        "id": 5,
+        "employer_id": 2,
+        "company_id": 3,
+        "title": "Backend Engineer",
+        "description": "Develop and maintain RESTful APIs using Node.js.",
+        "city": "New York",
+        "state": "NY",
+        "created_at": "2025-07-31T10:00:00",
+        "updated_at": "2025-07-31T10:00:00"
+      }
+    }
+    ```
+
+* Error Response: Validation
+  * Status Code: 400 – Bad Request
+  * Body: 
+  ```json
+  {
+    "message": "Validation error",
+    "errors": {
+      "title": "Title is required",
+      "description": "Description is required",
+      "city": "City is required",
+      "state": "State is required",
+      "company_id": "Company ID must be valid"
+    }
+  }
+  ```
+
+
+
+
+---
+
+
+# Applications
+
 
 
 
