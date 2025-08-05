@@ -185,15 +185,15 @@ Allows an employer to create and post a new job listing.
   * Headers: 
     * Content-Type: application/json
   * Body: 
-  ```json
-  {
-    "title": "Backend Engineer",
-    "description": "Develop and maintain RESTful APIs using Node.js.",
-    "city": "New York",
-    "state": "NY",
-    "company_id": 3
-  }
-  ```
+    ```json
+    {
+      "title": "Backend Engineer",
+      "description": "Develop and maintain RESTful APIs using Node.js.",
+      "city": "New York",
+      "state": "NY",
+      "company_id": 3
+    }
+    ```
 
 * Successful Response
   * Status Code: 201
@@ -219,18 +219,18 @@ Allows an employer to create and post a new job listing.
 * Error Response: Validation
   * Status Code: 400 – Bad Request
   * Body: 
-  ```json
-  {
-    "message": "Validation error",
-    "errors": {
-      "title": "Title is required",
-      "description": "Description is required",
-      "city": "City is required",
-      "state": "State is required",
-      "company_id": "Company ID must be valid"
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "title": "Title is required",
+        "description": "Description is required",
+        "city": "City is required",
+        "state": "State is required",
+        "company_id": "Company ID must be valid"
+      }
     }
-  }
-  ```
+    ```
 
 
 
@@ -251,14 +251,14 @@ Only the employer who created the listing can update it.
   * Headaers:
     * Content-Type: application/json
   * Body: 
-  ```json
-  {
-    "title": "Senior Backend Engineer",
-    "description": "Lead API development and architecture decisions.",
-    "city": "New York",
-    "state": "NY"
-  }
-  ```
+    ```json
+    {
+      "title": "Senior Backend Engineer",
+      "description": "Lead API development and architecture decisions.",
+      "city": "New York",
+      "state": "NY"
+    }
+    ```
 
 * Successful Response
   * Status Code: 200
@@ -284,30 +284,30 @@ Only the employer who created the listing can update it.
 * Error Response: Unauthorized
   * Status Code: 403 – Forbidden
   * Body: 
-  ```json
-  {
-    "message": "Forbidden: You are not the owner of this job listing"
-  }
-  ```
+    ```json
+    {
+      "message": "Forbidden: You are not the owner of this job listing"
+    }
+    ```
 * Error Response: Validation
   * Status Code: 400 – Bad Request
   * Body: 
-  ```json
-  {
-    "message": "Validation error",
-    "errors": {
-      "title": "Title is required"
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "title": "Title is required"
+      }
     }
-  }
-  ```
+    ```
 * Error Response: Not Found
   * Status Code: 404
   * Body: 
-  ```json
-  {
-    "message": "Job listing not found"
-  }
-  ```
+    ```json
+    {
+      "message": "Job listing not found"
+    }
+    ```
 
 
 ---
@@ -352,7 +352,7 @@ Only the employer who created the listing can delete it.
     }
     ```
 
-
+---
 ### View created job listings
 
 Allows an employer to view the job listings they've created.
@@ -365,15 +365,15 @@ Allows an employer to view the job listings they've created.
   * Headers: 
     * Content-Type: application/json
   * Body: 
-  ```json
-  {
-    "title": "Backend Engineer",
-    "description": "Develop and maintain RESTful APIs using Node.js.",
-    "city": "New York",
-    "state": "NY",
-    "company_id": 3
-  }
-  ```
+    ```json
+    {
+      "title": "Backend Engineer",
+      "description": "Develop and maintain RESTful APIs using Node.js.",
+      "city": "New York",
+      "state": "NY",
+      "company_id": 3
+    }
+    ```
 
 * Successful Response
   * Status Code: 201
@@ -399,18 +399,18 @@ Allows an employer to view the job listings they've created.
 * Error Response: Validation
   * Status Code: 400 – Bad Request
   * Body: 
-  ```json
-  {
-    "message": "Validation error",
-    "errors": {
-      "title": "Title is required",
-      "description": "Description is required",
-      "city": "City is required",
-      "state": "State is required",
-      "company_id": "Company ID must be valid"
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "title": "Title is required",
+        "description": "Description is required",
+        "city": "City is required",
+        "state": "State is required",
+        "company_id": "Company ID must be valid"
+      }
     }
-  }
-  ```
+    ```
 
 
 
@@ -420,8 +420,333 @@ Allows an employer to view the job listings they've created.
 
 # Applications
 
+<!-- --- -->
+### Apply to a job listing.
+
+Creates a job application for the current user.
+
+* Require Authentication: true
+* Request
+  * Method: `POST`
+  * Route path: `/api/jobs/:jobsId/apply`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+      {
+        "job_history_ids": [12, 14]  // IDs from the authenticated user's job history
+      }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "application": {
+        "id": 56,
+        "user_id": 7,
+        "job_listing_id": 1,
+        "status": "applied",
+        "created_at": "2025-08-04T13:00:00",
+        "updated_at": "2025-08-04T13:00:00",
+        "job_history": [
+          {
+            "id": 12,
+            "employer": "OldTech Inc.",
+            "city": "Austin",
+            "state": "TX",
+            "start_date": "2022-01-01T00:00:00",
+            "end_date": "2024-01-01T00:00:00"
+          },
+          {
+            "id": 14,
+            "employer": "SoftWorks",
+            "city": "Dallas",
+            "state": "TX",
+            "start_date": "2020-05-01T00:00:00",
+            "end_date": "2021-12-01T00:00:00"
+          }
+        ]
+      }
+    }
+    ```
 
 
+
+---
+
+
+<!-- --- -->
+### View submitted job applications.
+
+Returns a list of all job applications submitted by the current user.
+
+* Require Authentication: true
+* Request
+  * Method: `GET`
+  * Route path: `/api/applications`
+  <!-- * Headers:
+    * Content-Type: application/json
+  * Body: 
+  ```json
+    {
+      "job_history_ids": [12, 14]  // IDs from the authenticated user's job history
+    }
+  ``` -->
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "applications": [
+        {
+          "id": 56,
+          "job_listing_id": 1,
+          "status": "applied",
+          "created_at": "2025-08-04T13:00:00",
+          "updated_at": "2025-08-04T13:00:00",
+          "job_listing": {
+            "id": 1,
+            "title": "Frontend Developer",
+            "description": "Build and maintain React components for our client-facing web application.",
+            "city": "San Francisco",
+            "state": "CA",
+            "created_at": "2025-07-01T09:30:00",
+            "updated_at": "2025-07-01T09:30:00",
+            "company": {
+              "id": 3,
+              "name": "TechCorp Inc.",
+              "city": "San Francisco",
+              "state": "CA",
+              "website": "https://techcorp.com",
+              "phone": 1234567890,
+              "email": "contact@techcorp.com",
+              "created_at": "2023-01-15T10:00:00",
+              "updated_at": "2023-01-15T10:00:00"
+            }
+          }
+        }
+      ]
+    }
+    ```
+
+
+
+---
+
+
+
+<!-- --- -->
+### Withdraw a job application.
+
+Allows an authenticated user to delete (withdraw) their own submitted application.
+
+* Require Authentication: true
+* Request
+  * Method: `DELETE`
+  * Route path: `/api/applications/:applicationId`
+  <!-- * Headers:
+    * Content-Type: application/json
+  * Body: 
+  ```json
+    {
+      "job_history_ids": [12, 14]  // IDs from the authenticated user's job history
+    }
+  ``` -->
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Sucessfully deleted"
+    }
+
+    ```
+
+
+
+---
+
+
+<!-- --- -->
+### View all applications submitted to employer's job listings.
+
+Returns all applications submitted to job listings owned by the employer, along with applicant and job listing details.
+
+* Require Authentication: true
+* Request
+  * Method: `GET`
+  * Route path: `/api/applications`
+  <!-- * Headers:
+    * Content-Type: application/json
+  * Body: 
+  ```json
+    {
+      "job_history_ids": [12, 14]  // IDs from the authenticated user's job history
+    }
+  ``` -->
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "applications": [
+        {
+          "id": 201,
+          "job_listing_id": 1,
+          "status": "submitted",
+          "created_at": "2025-08-01T11:00:00",
+          "updated_at": "2025-08-01T11:00:00",
+          "job_listing": {
+            "id": 1,
+            "title": "Frontend Developer",
+            "city": "San Francisco",
+            "state": "CA"
+          },
+          "applicant": {
+            "id": 7,
+            "firstname": "Alex",
+            "lastname": "Johnson",
+            "email": "alex.johnson@example.com",
+            "city": "Los Angeles",
+            "state": "CA",
+            "title": "Software Engineer",
+            "summary": "Experienced in React and modern web development."
+          },
+          "job_history": [
+            {
+              "id": 12,
+              "employer": "WebWorks Inc.",
+              "city": "Los Angeles",
+              "state": "CA",
+              "start_date": "2022-06-01T00:00:00",
+              "end_date": "2024-05-01T00:00:00"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+
+
+---
+
+
+<!-- --- -->
+### View applicant profile and job history.
+
+Returns detailed profile information and job history for a specific applicant who applied to a job listing.
+
+* Require Authentication: true
+* Request
+  * Method: `GET`
+  * Route path: `/api/user/:userId`
+  <!-- * Headers:
+    * Content-Type: application/json
+  * Body: 
+  ```json
+    {
+      "job_history_ids": [12, 14]  // IDs from the authenticated user's job history
+    }
+  ``` -->
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "applicant": {
+        "id": 7,
+        "firstname": "Alex",
+        "lastname": "Johnson",
+        "email": "alex.johnson@example.com",
+        "city": "Los Angeles",
+        "state": "CA",
+        "title": "Software Engineer",
+        "summary": "Experienced in full-stack web development with a focus on React and Node.js.",
+        "profile_img": "https://example.com/profiles/alex.jpg"
+      },
+      "job_history": [
+        {
+          "id": 12,
+          "employer": "WebWorks Inc.",
+          "city": "Los Angeles",
+          "state": "CA",
+          "start_date": "2022-06-01T00:00:00",
+          "end_date": "2024-05-01T00:00:00"
+        },
+        {
+          "id": 14,
+          "employer": "CodeCrafters",
+          "city": "San Diego",
+          "state": "CA",
+          "start_date": "2020-03-01T00:00:00",
+          "end_date": "2022-05-15T00:00:00"
+        }
+      ]
+    }
+
+    ```
+
+
+
+---
+
+
+
+<!-- --- -->
+### Update the status of a job application.
+
+Allows the employer to update the status of an application submitted to one of their job listings.
+
+* Require Authentication: true
+* Request
+  * Method: `PUT`
+  * Route path: `/api/applications/:applicationId/status`
+  * Headers:
+    * Content-Type: application/json
+  * Body: 
+    ```json
+    {
+      "status": "shortlisted"
+    }
+
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "application": {
+        "id": 201,
+        "job_listing_id": 1,
+        "status": "shortlisted",
+        "updated_at": "2025-08-04T15:00:00"
+      }
+    }
+    ```
+
+
+
+---
 
 
 

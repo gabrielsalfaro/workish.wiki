@@ -13,7 +13,7 @@
 ### Applications
 - Users should be able to apply to jobs.
 - Users should be able to view a history of applications they’ve submitted.
-- Users should be able to track the status of each application (submitted, reviewed, rejected, etc.).
+- Users delete an application they submitted (e.g., withdraw it).
 
 - Employers should be able to view all applications submitted to their job listings.
 - Employers should be able to view applicant profiles and job history.
