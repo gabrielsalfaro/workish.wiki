@@ -46,7 +46,117 @@ This page displays detailed information about a specific job listing, including 
 
 * `GET /jobs/:jobId`
 
+
 <!-- --- -->
+## `/applications`
+### View your job applications
+Displays a list of all job applications submitted by the currently logged-in user, with statuses and links to job listings. 
+
+* `GET /applications`
+
+
+
+<!-- --- -->
+## `/applications/:applicationId`
+### View submitted application detail
+Shows details of a specific application submitted by the user, including job history used, current status, and company/job info. 
+
+* `GET /applications/:applicationId`
+
+
+
+<!-- --- -->
+## `/jobs/:jobId/apply`
+### Apply to a job listing
+This page allows a user to submit an application to a specific job. Displays a form to choose job history and submit the application. 
+
+* `GET /jobs/:jobId/apply`
+* `POST /jobs/:jobId/apply`
+
+
+
+<!-- --- -->
+## `/my-jobs`
+### View jobs created by the user
+Lists all jobs posted by the current user, with options to view, edit, or delete each listing. 
+
+* `GET /jobs/myjobs`
+<!-- * `POST /jobs/myjobs` -->
+
+
+
+<!-- --- -->
+## `/jobs/:jobId/applications`
+### View applications for a job
+Displays all applications submitted to a specific job the user owns. 
+
+* `GET /jobs/:jobId/applications`
+<!-- * `POST /jobs/myjobs` -->
+
+
+
+<!-- --- -->
+## `/my-jobs/:jobId/applications/:applicationId`
+### View applicant profile
+Shows detailed information about a specific application, including the applicant's profile and job history. 
+
+* `GET /my-jobs/:jobId/applications/:applicationId`
+<!-- * `POST /jobs/myjobs` -->
+
+
+
+<!-- --- -->
+## `/users/:userId`
+### User profile page
+Allows a user to view and edit their profile info like name, title, summary, location, etc. 
+
+* `GET /users/:userId`
+<!-- * `POST /jobs/myjobs` -->
+
+
+
+<!-- --- -->
+## `/job-history`
+### Manage job history
+Page where the user can add, edit, or remove entries in their job history to use for applications. 
+
+* `GET /job-history`
+* `POST /job-history`
+* `PUT /job-history/:id`
+* `DELETE /job-history/:id`
+
+
+<!-- --- -->
+## `/jobs/:jobId/edit`
+### Edit a Job Listing
+This page allows a user to edit a job listing they previously created. It displays a form pre-filled with the existing job data.
+
+* `GET /jobs/:jobId/edit`
+* `PUT /jobs/:jobId`
+
+
+<!-- --- -->
+## `/users/:userId/edit`
+### Edit Profile
+This page allows a user to update their personal profile details, such as name, title, summary, and location.
+
+* `GET /users/:userId/edit`
+* `PUT /users/:userId`
+
+
+
+<!-- --- -->
+## `/jobs/new`
+### Create a New Job Listing
+This page provides a form for users to create a new job listing by entering title, description, location, and company info.
+
+* `GET /jobs/new`
+* `POST /jobs`
+
+
+
+
+
 
 
 

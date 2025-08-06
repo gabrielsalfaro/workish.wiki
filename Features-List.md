@@ -2,22 +2,20 @@
 ## Job Seeker -->
 
 ### Job Listings
-- Users should be able to view job listings currently available.
-- Users should be able to search and filter job listings by keywords: **title**, **location**, or **company**.
-- Users should be able to view detailed information about each job.
-
-- Employers should be able to create new job listings.
-- Employers should be able to update or delete their existing job listings.
-- Employers should be able to view all jobs they’ve posted.
+- Users can view job listings currently available.
+- Users can search and filter job listings by title, location, or company.
+- Users can view detailed information about each job.
+- Users can create new job listings.
+- Users can update or delete their own job listings.
+- Users can view a list of jobs they’ve posted.
 
 ### Applications
-- Users should be able to apply to jobs.
-- Users should be able to view a history of applications they’ve submitted.
-- Users delete an application they submitted (e.g., withdraw it).
-
-- Employers should be able to view all applications submitted to their job listings.
-- Employers should be able to view applicant profiles and job history.
-- Employers should be able to update the status of each application (shortlisted, rejected, etc.).
+- Users can apply to jobs.
+- Users can view a history of applications they’ve submitted.
+- Users can withdraw (delete) a submitted application.
+- Users can view all applications submitted to their job listings.
+- Users can view applicant profiles and job history.
+- Users can update the status of applications (e.g., submitted, reviewed, shortlisted, rejected).
 
 <!-- - Users can save jobs they are interested in and manage that list. -->
 <!-- - Employers should be able to download applicant resumes or attachments.(Phase 2) -->

@@ -18,7 +18,7 @@ Returns all job listing search results.
   * Body:
     ```json
     {
-      "job_postings": [
+      "job_listing": [
         {
           "id": 1,
           "employer_id": 2,
@@ -45,7 +45,6 @@ Returns all job listing search results.
             "firstname": "Jane",
             "lastname": "Doe",
             "email": "jane@techcorp.com",
-            "role": "employer",
             "profile_img": null
           }
         }
@@ -78,7 +77,7 @@ Returns job listings that match the specified search criteria.
   * Body:
     ```json
     {
-      "job_postings": [
+      "job_listing": [
         {
           "id": 2,
           "employer_id": 4,
@@ -105,7 +104,6 @@ Returns job listings that match the specified search criteria.
             "firstname": "John",
             "lastname": "Smith",
             "email": "john@datasolutions.io",
-            "role": "employer",
             "profile_img": null
           }
         }
@@ -119,7 +117,7 @@ Returns job listings that match the specified search criteria.
 
 ### Get detailed information about a specific job
 
-Returns full job posting details by job ID.
+Returns full job listing details by job ID.
 
 * Require Authentication: true
 * Request
@@ -132,7 +130,7 @@ Returns full job posting details by job ID.
   * Body:
     ```json
     {
-      "job_posting": {
+      "job_listings": {
         "id": 1,
         "employer_id": 2,
         "company_id": 3,
@@ -158,7 +156,6 @@ Returns full job posting details by job ID.
           "firstname": "Jane",
           "lastname": "Doe",
           "email": "jane@techcorp.com",
-          "role": "employer",
           "profile_img": null
         }
       }
@@ -175,10 +172,9 @@ Returns full job posting details by job ID.
 
 ### Create a New Job Listing
 
-Allows an employer to create and post a new job listing.
+Allows a user to create a new job listing.
 
 * Require Authentication: true
-* Required Role: employer
 * Request
   * Method: `POST`
   * Route path: `/api/jobs`
@@ -202,7 +198,7 @@ Allows an employer to create and post a new job listing.
   * Body:
     ```json
     {
-      "job_posting": {
+      "job_listings": {
         "id": 5,
         "employer_id": 2,
         "company_id": 3,
@@ -240,11 +236,9 @@ Allows an employer to create and post a new job listing.
 
 ### Update an Existing Job Listing
 
-Allows an employer to update a job listing they created.
-Only the employer who created the listing can update it.
+Allows the user to update a job listing they created. Only the user who created the listing can update it.
 
 * Require Authentication: true
-* Required Role: employer
 * Request
   * Method: `PUT`
   * Route path: `/api/jobs/:jobId`
@@ -267,7 +261,7 @@ Only the employer who created the listing can update it.
   * Body:
     ```json
     {
-      "job_posting": {
+      "job_listings": {
         "id": 5,
         "employer_id": 2,
         "company_id": 3,
@@ -314,11 +308,9 @@ Only the employer who created the listing can update it.
 
 ### Delete a Job Listing
 
-Allows an employer to delete a job listing they created.  
-Only the employer who created the listing can delete it.
+Allows the user to delete a job listing they created. Only the user who created the listing can delete it.
 
 * Require Authentication: true  
-* Required Role: employer  
 * Request  
   * Method: `DELETE`  
   * Route path: `/api/jobs/:jobId`  
@@ -355,44 +347,44 @@ Only the employer who created the listing can delete it.
 ---
 ### View created job listings
 
-Allows an employer to view the job listings they've created.
+Allows the user to view the job listings they've created.
 
 * Require Authentication: true
-* Required Role: employer
 * Request
-  * Method: `POST`
-  * Route path: `/api/jobs`
-  * Headers: 
-    * Content-Type: application/json
-  * Body: 
-    ```json
-    {
-      "title": "Backend Engineer",
-      "description": "Develop and maintain RESTful APIs using Node.js.",
-      "city": "New York",
-      "state": "NY",
-      "company_id": 3
-    }
-    ```
+  * Method: `GET`
+  * Route path: `/api/jobs/created`
 
 * Successful Response
-  * Status Code: 201
+  * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
     ```json
     {
-      "job_posting": {
-        "id": 5,
-        "employer_id": 2,
-        "company_id": 3,
-        "title": "Backend Engineer",
-        "description": "Develop and maintain RESTful APIs using Node.js.",
-        "city": "New York",
-        "state": "NY",
-        "created_at": "2025-07-31T10:00:00",
-        "updated_at": "2025-07-31T10:00:00"
-      }
+      "job_listings": [
+        {
+          "id": 5,
+          "employer_id": 2,
+          "company_id": 3,
+          "title": "Backend Engineer",
+          "description": "Develop and maintain RESTful APIs using Node.js.",
+          "city": "New York",
+          "state": "NY",
+          "created_at": "2025-07-31T10:00:00",
+          "updated_at": "2025-07-31T10:00:00"
+        },
+        {
+          "id": 6,
+          "employer_id": 2,
+          "company_id": 3,
+          "title": "Frontend Developer",
+          "description": "Build client-facing web apps.",
+          "city": "New York",
+          "state": "NY",
+          "created_at": "2025-06-15T09:00:00",
+          "updated_at": "2025-06-15T09:00:00"
+        }
+      ]
     }
     ```
 
@@ -428,7 +420,7 @@ Creates a job application for the current user.
 * Require Authentication: true
 * Request
   * Method: `POST`
-  * Route path: `/api/jobs/:jobsId/apply`
+  * Route path: `/api/jobs/:jobId/apply`
   * Headers:
     * Content-Type: application/json
   * Body: 
@@ -474,7 +466,33 @@ Creates a job application for the current user.
     }
     ```
 
-
+* Error Response: Unauthorized
+  * Status Code: 403 – Forbidden
+  * Body: 
+    ```json
+    {
+      "message": "Forbidden: You are not the owner of this job listing"
+    }
+    ```
+* Error Response: Validation
+  * Status Code: 400 – Bad Request
+  * Body: 
+    ```json
+    {
+      "message": "Validation error",
+      "errors": {
+        "title": "Title is required"
+      }
+    }
+    ```
+* Error Response: Not Found
+  * Status Code: 404
+  * Body: 
+    ```json
+    {
+      "message": "Job listing not found"
+    }
+    ```
 
 ---
 
@@ -567,9 +585,27 @@ Allows an authenticated user to delete (withdraw) their own submitted applicatio
   * Body:
     ```json
     {
-      "message": "Sucessfully deleted"
+      "message": "Successfully deleted"
     }
 
+    ```
+    
+* Error Response: Unauthorized  
+  * Status Code: 403 – Forbidden  
+  * Body:
+    ```json
+    {
+      "message": "Forbidden: You are not the owner of this job listing"
+    }
+    ```
+
+* Error Response: Not Found  
+  * Status Code: 404  
+  * Body:
+    ```json
+    {
+      "message": "Job listing not found"
+    }
     ```
 
 
@@ -578,14 +614,14 @@ Allows an authenticated user to delete (withdraw) their own submitted applicatio
 
 
 <!-- --- -->
-### View all applications submitted to employer's job listings.
+### View all applications submitted to users's job listings.
 
-Returns all applications submitted to job listings owned by the employer, along with applicant and job listing details.
+Returns all applications submitted to job listings owned by the user, along with applicant and job listing details.
 
 * Require Authentication: true
 * Request
   * Method: `GET`
-  * Route path: `/api/applications`
+  * Route path: `/api/applications/employer`
   <!-- * Headers:
     * Content-Type: application/json
   * Body: 
@@ -653,7 +689,7 @@ Returns detailed profile information and job history for a specific applicant wh
 * Require Authentication: true
 * Request
   * Method: `GET`
-  * Route path: `/api/user/:userId`
+  * Route path: `/api/users/:userId`
   <!-- * Headers:
     * Content-Type: application/json
   * Body: 
@@ -712,7 +748,7 @@ Returns detailed profile information and job history for a specific applicant wh
 <!-- --- -->
 ### Update the status of a job application.
 
-Allows the employer to update the status of an application submitted to one of their job listings.
+Allows the user to update the status of an application submitted to one of their job listings.
 
 * Require Authentication: true
 * Request
