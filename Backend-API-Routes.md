@@ -177,7 +177,7 @@ Allows a user to create a new job listing.
 * Require Authentication: true
 * Request
   * Method: `POST`
-  * Route path: `/api/jobs`
+  * Route path: `/api/jobs/new`
   * Headers: 
     * Content-Type: application/json
   * Body: 
@@ -589,7 +589,7 @@ Allows an authenticated user to delete (withdraw) their own submitted applicatio
     }
 
     ```
-    
+
 * Error Response: Unauthorized  
   * Status Code: 403 – Forbidden  
   * Body:
