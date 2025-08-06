@@ -1,6 +1,6 @@
 # Example Redux State
 
-```json
+```
     {
     session: {
         user: {
